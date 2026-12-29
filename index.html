@@ -14,18 +14,32 @@ button{font:inherit;cursor:pointer;border:1px solid #55718c;border-radius:10px;p
 button:hover,button:focus-visible{border-color:#90e4d7;outline:2px solid #90e4d7;outline-offset:2px}
 .primary{background:#8ee4d5;color:#102b30;font-weight:700;border:0}.options{display:grid;gap:8px}.feedback{color:#9be7df;min-height:1.5em;margin-top:12px}
 ul{padding-left:22px}li{margin:8px 0}footer{font-size:13px;color:#b4c5d9;margin-top:24px}
-</style>
+a{color:#9be7df}details{border-top:1px solid #344961;padding:12px 0}summary{cursor:pointer}summary:focus-visible{outline:2px solid #90e4d7}</style>
 </head>
 <body>
 <main>
 <header><span class="tag">Digitale weerbaarheid · Oefening</span><h1>Herken phishing</h1><p class="muted">Oefen in een paar minuten hoe je verdachte berichten herkent, ook als je de afzender kent.</p></header>
 <section><h2>1. Bekijk het voorbeeld</h2><p class="muted">Fictief WhatsApp-bericht voor deze les</p>
-<div class="message">“Hoi! Er staat een link bij deze foto’s. Weet je zeker dat die veilig is?”</div>
+<div class="message">“Je pakket staat klaar. Controleer je gegevens via de link.”</div>
 <p>Een vertrouwde afzender geeft geen garantie. Kijk naar het echte webadres voordat je ergens inlogt.</p>
 <button class="primary" id="show">Toon de uitleg</button>
 <div id="explain" hidden><p><strong>Let op phishing.</strong> Een gehackt account kan berichten versturen. Open de dienst zelf via de app of vraag de afzender om bevestiging via een bekend kanaal.</p></div></section>
 <section><h2>2. Korte quiz</h2><p id="question"></p><div class="options" id="options"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="next" class="primary" hidden>Volgende vraag</button></section>
-<section><h2>Zo blijf je alert</h2><ul><li>Controleer het volledige domein van een link.</li><li>Wees voorzichtig bij tijdsdruk en onverwachte verzoeken.</li><li>Vul geen wachtwoorden of codes in via een verdachte link.</li><li>Open de officiële app zelf en meld verdachte berichten.</li></ul></section>
+<section><span class="tag">Praktische hulp</span><h2 style="margin-top:12px">Herken de signalen</h2>
+<ul><li><strong>Onverwacht verzoek.</strong> Controleer of je de bestelling of afspraak werkelijk hebt gedaan.</li>
+<li><strong>Druk of dreiging.</strong> Een waarschuwing dat je account direct vervalt is reden om rustig te controleren.</li>
+<li><strong>Verkeerd webadres.</strong> Bekijk het volledige domein. Een slotje of bekend logo bewijst niet wie de eigenaar is.</li>
+<li><strong>Vraag om codes.</strong> Deel nooit een pincode, wachtwoord of herstelcode via een onverwacht bericht.</li></ul></section>
+<section><h2>Wat als je al hebt geklikt?</h2>
+<details><summary><strong>Ik heb niets ingevuld</strong></summary><p>Sluit de pagina. Download of installeer niets. Controleer bij de echte organisatie via de officiële app of het bericht klopt. Heb je iets gedownload? Open het bestand niet en vraag zo nodig je IT-helpdesk om hulp.</p></details>
+<details><summary><strong>Ik heb een wachtwoord of code ingevuld</strong></summary><p>Open de officiële app of typ het adres zelf. Wijzig het wachtwoord direct, ook bij andere accounts waar je hetzelfde gebruikt. Meld andere sessies af en zet waar mogelijk tweestapsverificatie aan. Neem contact op met de betreffende dienst als je een herstelcode hebt gedeeld.</p></details>
+<details><summary><strong>Ik heb betaald of bankgegevens gedeeld</strong></summary><p>Bel onmiddellijk je bank via het officiële nummer in de bankapp of op je bankpas. Leg uit wat er is gebeurd en volg de aanwijzingen. Bewaar het bericht en betaalbewijs en meld het bij de Fraudehelpdesk of politie.</p></details>
+<p class="muted">Op het werk? Meld het ook bij je IT-servicedesk. Bewaar het verdachte bericht als bewijs.</p></section>
+<section><h2>Meer hulp en melden</h2><ul>
+<li><a href="https://veiliginternetten.nl/op-een-valse-link-geklikt/">Veiliginternetten · na een valse link</a></li>
+<li><a href="https://www.fraudehelpdesk.nl/fraude/ik-heb-gegevens-ingevuld-na-klikken-op-een-link/">Fraudehelpdesk · gegevens ingevuld</a></li>
+<li><a href="https://www.politie.nl/informatie/ik-ben-slachtoffer-van-phishing.html">Politie · slachtoffer van phishing</a></li>
+</ul></section>
 <footer>Deze oefening vraagt geen persoonsgegevens en slaat je antwoorden niet op.</footer>
 </main>
 <script>
