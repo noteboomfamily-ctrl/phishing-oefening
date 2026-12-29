@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing herkennen · Oefening</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b2c;color:#edf4ff;font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:680px;margin:auto;padding:28px 20px 48px}header{padding:18px 0 24px}.tag{display:inline-block;background:#223b50;color:#9be7df;border:1px solid #41647a;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:650}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.08;letter-spacing:-.04em;margin:16px 0 10px}h2{font-size:22px;line-height:1.25;margin:0 0 12px}p{margin:8px 0 14px}.muted{color:#b4c5d9}
+section{background:#1b2b40;border:1px solid #344961;border-radius:18px;padding:20px;margin:14px 0}
+.message{background:#263e51;border-radius:12px;padding:15px;border-left:3px solid #72d9c8}
+button{font:inherit;cursor:pointer;border:1px solid #55718c;border-radius:10px;padding:11px 15px;color:inherit;background:#263b53;text-align:left}
+button:hover,button:focus-visible{border-color:#90e4d7;outline:2px solid #90e4d7;outline-offset:2px}
+.primary{background:#8ee4d5;color:#102b30;font-weight:700;border:0}.options{display:grid;gap:8px}.feedback{color:#9be7df;min-height:1.5em;margin-top:12px}
+ul{padding-left:22px}li{margin:8px 0}footer{font-size:13px;color:#b4c5d9;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">Digitale weerbaarheid · Oefening</span><h1>Herken phishing</h1><p class="muted">Oefen in een paar minuten hoe je verdachte berichten herkent, ook als je de afzender kent.</p></header>
+<section><h2>1. Bekijk het voorbeeld</h2><p class="muted">Fictief WhatsApp-bericht voor deze les</p>
+<div class="message">“Hoi! Er staat een link bij deze foto’s. Weet je zeker dat die veilig is?”</div>
+<p>Een vertrouwde afzender geeft geen garantie. Kijk naar het echte webadres voordat je ergens inlogt.</p>
+<button class="primary" id="show">Toon de uitleg</button>
+<div id="explain" hidden><p><strong>Let op phishing.</strong> Een gehackt account kan berichten versturen. Open de dienst zelf via de app of vraag de afzender om bevestiging via een bekend kanaal.</p></div></section>
+<section><h2>2. Korte quiz</h2><p id="question"></p><div class="options" id="options"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="next" class="primary" hidden>Volgende vraag</button></section>
+<section><h2>Zo blijf je alert</h2><ul><li>Controleer het volledige domein van een link.</li><li>Wees voorzichtig bij tijdsdruk en onverwachte verzoeken.</li><li>Vul geen wachtwoorden of codes in via een verdachte link.</li><li>Open de officiële app zelf en meld verdachte berichten.</li></ul></section>
+<footer>Deze oefening vraagt geen persoonsgegevens en slaat je antwoorden niet op.</footer>
+</main>
+<script>
+const questions=[
+['Een bekende stuurt onverwacht een link. Wat is verstandig?',['De link meteen openen','Via een bekend kanaal navragen','Je wachtwoord invullen'],1,'Vraag de afzender via een bekend kanaal of het bericht klopt.'],
+['Een pagina vraagt om je herstelcode. Wat doe je bij twijfel?',['De code delen','De officiële app zelf openen','De code in de groepsapp zetten'],1,'Gebruik de officiële app en deel herstelcodes nooit met anderen.'],
+['Wat zegt een mooi logo over de veiligheid?',['Het bewijst dat de site echt is','Het zegt weinig over de afzender','Het vervangt een domeincontrole'],1,'Logo’s zijn eenvoudig te kopiëren. Controleer het webadres.']
+];
+let i=0,score=0,answered=false;
+const q=document.getElementById('question'),opts=document.getElementById('options'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
+document.getElementById('show').onclick=()=>{document.getElementById('explain').hidden=false};
+function render(){answered=false;feedback.textContent='';next.hidden=true;opts.replaceChildren();q.textContent=(i+1)+' / '+questions.length+' · '+questions[i][0];
+questions[i][1].forEach((label,j)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(answered)return;answered=true;if(j===questions[i][2])score++;feedback.textContent=(j===questions[i][2]?'Goed. ':'Nog even opletten. ')+questions[i][3];next.textContent=i===questions.length-1?'Bekijk resultaat':'Volgende vraag';next.hidden=false;};opts.append(b);});}
+next.onclick=()=>{i++;if(i===questions.length){q.textContent='Resultaat · '+score+' van '+questions.length+' goed';opts.replaceChildren();feedback.textContent='Je kunt de quiz opnieuw doen.';next.textContent='Opnieuw beginnen';next.onclick=()=>{i=0;score=0;next.onclick=advance;render();};return;}render();};
+const advance=next.onclick;
+render();
+</script>
+</body>
+</html>
