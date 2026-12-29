@@ -1,33 +1,24 @@
 <!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Je hebt geklikt · Phishingwaarschuwing</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je hebt geklikt · Let op phishing</title>
 <style>
-:root{color-scheme:light dark;--navy:#1b2550;--fg:#20242b;--muted:#505b6b;--line:#d8dce3;--card:#f5f6f8;--bg:#fff;--red:#b91c1c;--alert:#fef2f2;--link:#1d4ed8}
-@media(prefers-color-scheme:dark){:root{--fg:#f3f4f6;--muted:#bbc4d0;--line:#414b5b;--card:#202a39;--bg:#111827;--red:#f87171;--alert:#30202a;--link:#93c5fd}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--navy);color:#fff;padding:17px 22px;display:flex;align-items:center;gap:12px;font-weight:650}
-header svg{width:26px;height:26px;flex:none}header small{margin-left:auto;font-size:11px;letter-spacing:1.5px;color:#d9e3ff}
-main{max-width:660px;margin:auto;padding:26px 20px 44px}
-.alert{border:1px solid var(--red);border-left-width:5px;border-radius:10px;background:var(--alert);padding:19px 20px;margin-bottom:22px}
-h1,h2{line-height:1.3}h1{font-size:clamp(23px,5vw,32px);margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}
-p{margin:0 0 15px}.alert p{margin:0}.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
-ul,ol{margin:0;padding-left:22px}li{margin:8px 0}.muted,footer{color:var(--muted);font-size:14px}
-a{color:var(--link);text-underline-offset:3px}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
-</style>
-</head>
-<body>
-<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3.5 5.5v5.7c0 5 3.3 8.6 8.5 10.8 5.2-2.2 8.5-5.8 8.5-10.8V5.5L12 2Z"/><path d="M12 7v6m0 3v1"/></svg><span>Digitale weerbaarheid</span><small>WAARSCHUWING</small></header>
-<main>
-<div class="alert" role="note"><h1>Je hebt geklikt. En nu?</h1>
-<p>Dit was een oefening. Bij echte phishing had een link je naar een nagemaakte inlogpagina kunnen brengen.</p></div>
-<p><strong>Waarom trap je erin?</strong> Een bekende naam, een herkenbaar onderwerp en een beetje haast voelen vertrouwd. Daardoor sla je de controle makkelijk over. Dat kan iedereen overkomen.</p>
-<div class="box"><h2>Volgende keer even stoppen</h2>
-<p>Check het echte webadres. Open zelf de officiële app of bel de afzender op een bekend nummer. Deel geen wachtwoorden of codes.</p></div>
-<p><strong>Al gegevens ingevuld?</strong> Wijzig direct je wachtwoord via de echte dienst. Bij geld of bankgegevens bel je meteen je bank.</p>
-<footer>Meer hulp bij <a href="https://veiliginternetten.nl/op-een-valse-link-geklikt/">Veiliginternetten</a> en de <a href="https://www.fraudehelpdesk.nl/fraude/ik-heb-gegevens-ingevuld-na-klikken-op-een-link/">Fraudehelpdesk</a>.</footer>
-</main>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#20242b;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:#1b2550;color:white;padding:15px 20px;font-size:15px;font-weight:650}
+main{max-width:620px;margin:auto;padding:20px}
+.alert{background:#fff1f1;border-left:5px solid #b91c1c;border-radius:10px;padding:17px 19px;margin-bottom:19px}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.15;margin:0 0 8px}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 14px}.alert p{margin:0}
+.box{background:white;border:1px solid #dce1e9;border-radius:12px;padding:17px 19px;margin:16px 0}
+ol{margin:0;padding-left:23px}li{margin:7px 0}footer{font-size:14px;color:#4b5563}a{color:#1d4ed8}
+@media(prefers-color-scheme:dark){body{background:#111827;color:#f3f4f6}.alert{background:#30202a;border-color:#f87171}.box{background:#1f2937;border-color:#414b5b}footer{color:#c0c6d0}a{color:#93c5fd}}
+</style></head><body>
+<header>Digitale weerbaarheid</header><main>
+<div class="alert"><h1>Je hebt geklikt.</h1><p>Dit was een oefening. Een echte phishinglink kan je gegevens in verkeerde handen brengen.</p></div>
+<p><strong>Waarom trap je erin?</strong> Een bekende naam, een logisch verhaal en haast voelen vertrouwd. Daardoor controleer je de link soms te laat. Dat kan iedereen overkomen.</p>
+<div class="box"><h2>Volgende keer</h2><ol>
+<li><strong>Stop.</strong> Bekijk het echte webadres.</li>
+<li><strong>Controleer.</strong> Open zelf de officiële app of bel een bekend nummer.</li>
+<li><strong>Deel niets.</strong> Geef geen wachtwoorden, pincodes of herstelcodes via een verdachte link.</li>
+</ol></div>
+<p><strong>Toch gegevens ingevuld?</strong> Wijzig je wachtwoord via de echte dienst. Geld of bankgegevens gedeeld? Bel direct je bank.</p>
+<footer>Hulp nodig? <a href="https://veiliginternetten.nl/op-een-valse-link-geklikt/">Veiliginternetten</a> · <a href="https://www.fraudehelpdesk.nl/">Fraudehelpdesk</a></footer>
+</main></body></html>
