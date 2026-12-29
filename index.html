@@ -3,51 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phishing herkennen · Oefening</title>
+<title>Je hebt geklikt · Phishing herkennen</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101b2c;color:#edf4ff;font:16px/1.55 system-ui,-apple-system,sans-serif}
-main{max-width:680px;margin:auto;padding:28px 20px 48px}header{padding:18px 0 24px}.tag{display:inline-block;background:#223b50;color:#9be7df;border:1px solid #41647a;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:650}
-h1{font-size:clamp(32px,7vw,50px);line-height:1.08;letter-spacing:-.04em;margin:16px 0 10px}h2{font-size:22px;line-height:1.25;margin:0 0 12px}p{margin:8px 0 14px}.muted{color:#b4c5d9}
-section{background:#1b2b40;border:1px solid #344961;border-radius:18px;padding:20px;margin:14px 0}
-.message{background:#263e51;border-radius:12px;padding:15px;border-left:3px solid #72d9c8}
-button{font:inherit;cursor:pointer;border:1px solid #55718c;border-radius:10px;padding:11px 15px;color:inherit;background:#263b53;text-align:left}
-button:hover,button:focus-visible{border-color:#90e4d7;outline:2px solid #90e4d7;outline-offset:2px}
-.primary{background:#8ee4d5;color:#102b30;font-weight:700;border:0}.options{display:grid;gap:8px}.feedback{color:#9be7df;min-height:1.5em;margin-top:12px}
-ul{padding-left:22px}li{margin:8px 0}footer{font-size:13px;color:#b4c5d9;margin-top:24px}
-a{color:#9be7df}details{border-top:1px solid #344961;padding:12px 0}summary{cursor:pointer}summary:focus-visible{outline:2px solid #90e4d7}</style>
+:root{color-scheme:light dark;--fg:#111827;--muted:#4b5563;--line:#d1d5db;--card:#f9fafb;--red:#b91c1c;--accent:#1d4ed8;--bg:#fff;--alert:#fef2f2}
+@media(prefers-color-scheme:dark){:root{--fg:#f3f4f6;--muted:#c0c6d0;--line:#4b5563;--card:#1f2937;--red:#f87171;--accent:#93c5fd;--bg:#111827;--alert:#2d1b24}}
+*{box-sizing:border-box}body{margin:0;padding:28px 20px 56px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:660px;margin:auto}h1,h2{line-height:1.3}h1{font-size:clamp(23px,5vw,32px);margin:0 0 8px}h2{font-size:19px;margin:0 0 10px}p{margin:0 0 14px}
+.kicker,.small{color:var(--muted);font-size:14px}.kicker{font-weight:650;letter-spacing:.04em;margin-bottom:12px}
+.alert{border:2px solid var(--red);background:var(--alert);border-radius:14px;padding:20px;margin-bottom:22px}
+.alert h1 span{display:inline-flex;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--red);color:var(--bg);align-items:center;justify-content:center;font-size:18px;vertical-align:3px}
+.box,section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+ul,ol{margin:0;padding-left:22px}li{margin:8px 0}code{font: .88em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:var(--bg);color:var(--fg)}
+button:hover,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.primary{font-weight:650;color:var(--bg);background:var(--accent);border:0}.options{display:grid;gap:8px}.feedback{min-height:1.5em;margin:10px 0;color:var(--muted)}
+details{padding:10px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}details p{margin:8px 0}
+[hidden]{display:none!important}
+</style>
 </head>
-<body>
-<main>
-<header><span class="tag">Digitale weerbaarheid · Oefening</span><h1>Herken phishing</h1><p class="muted">Oefen in een paar minuten hoe je verdachte berichten herkent, ook als je de afzender kent.</p></header>
-<section><h2>1. Bekijk het voorbeeld</h2><p class="muted">Fictief WhatsApp-bericht voor deze les</p>
-<div class="message">“Je pakket staat klaar. Controleer je gegevens via de link.”</div>
-<p>Een vertrouwde afzender geeft geen garantie. Kijk naar het echte webadres voordat je ergens inlogt.</p>
-<button class="primary" id="show">Toon de uitleg</button>
-<div id="explain" hidden><p><strong>Let op phishing.</strong> Een gehackt account kan berichten versturen. Open de dienst zelf via de app of vraag de afzender om bevestiging via een bekend kanaal.</p></div></section>
-<section><h2>2. Korte quiz</h2><p id="question"></p><div class="options" id="options"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="next" class="primary" hidden>Volgende vraag</button></section>
-<section><span class="tag">Praktische hulp</span><h2 style="margin-top:12px">Herken de signalen</h2>
-<ul><li><strong>Onverwacht verzoek.</strong> Controleer of je de bestelling of afspraak werkelijk hebt gedaan.</li>
-<li><strong>Druk of dreiging.</strong> Een waarschuwing dat je account direct vervalt is reden om rustig te controleren.</li>
-<li><strong>Verkeerd webadres.</strong> Bekijk het volledige domein. Een slotje of bekend logo bewijst niet wie de eigenaar is.</li>
-<li><strong>Vraag om codes.</strong> Deel nooit een pincode, wachtwoord of herstelcode via een onverwacht bericht.</li></ul></section>
+<body><main>
+<div class="kicker">Digitale weerbaarheid · Bewustwordingsoefening</div>
+<div class="alert" role="note"><h1><span>!</span>Je hebt geklikt. En nu?</h1>
+<p>Deze oefenpagina vraagt geen wachtwoord of bankgegevens. Bij echte phishing kan een link naar een nagemaakte inlogpagina leiden. Lees hieronder waar je op kunt letten.</p></div>
+<p>Een bericht kan vertrouwd voelen, ook als het van een gehackt account komt. Controleer een onverwacht verzoek via een kanaal dat je zelf al kent.</p>
+<div class="box"><h2>Wat viel op in het voorbeeld?</h2>
+<p class="small">Fictief lesvoorbeeld van een bericht</p>
+<p>“Actie vereist: controleer voor het einde van de week je gegevens via de link.”</p>
+<ul>
+<li><strong>Afwijkend domein.</strong> In het fictieve adres <code>bedrijf.intranet-portaal.example</code> is <code>intranet-portaal.example</code> het domein. Het woord ervoor is een subdomein. Dit voorbeeldadres is gereserveerd voor voorbeelden.</li>
+<li><strong>Verborgen bestemming.</strong> Bekijk op een computer waar de link naartoe gaat door erover te zweven. Op een telefoon kun je de link vaak ingedrukt houden om het adres te bekijken. Open hem niet als je twijfelt.</li>
+<li><strong>Tijdsdruk.</strong> Een deadline kan je verleiden om controle over te slaan.</li>
+<li><strong>Onverwachte vraag.</strong> Een logo of slotje geeft geen garantie dat de afzender betrouwbaar is. HTTPS versleutelt de verbinding.</li>
+</ul></div>
+<div class="box"><h2>Zo bescherm je jezelf</h2><ol>
+<li>Open zelf de officiële app of typ het bekende adres in.</li>
+<li>Vraag de afzender via een bekend nummer of het verzoek klopt.</li>
+<li>Deel geen wachtwoorden, pincodes of herstelcodes via een onverwachte link.</li>
+<li>Meld verdachte berichten bij je organisatie of de Fraudehelpdesk.</li>
+</ol></div>
 <section><h2>Wat als je al hebt geklikt?</h2>
-<details><summary><strong>Ik heb niets ingevuld</strong></summary><p>Sluit de pagina. Download of installeer niets. Controleer bij de echte organisatie via de officiële app of het bericht klopt. Heb je iets gedownload? Open het bestand niet en vraag zo nodig je IT-helpdesk om hulp.</p></details>
-<details><summary><strong>Ik heb een wachtwoord of code ingevuld</strong></summary><p>Open de officiële app of typ het adres zelf. Wijzig het wachtwoord direct, ook bij andere accounts waar je hetzelfde gebruikt. Meld andere sessies af en zet waar mogelijk tweestapsverificatie aan. Neem contact op met de betreffende dienst als je een herstelcode hebt gedeeld.</p></details>
-<details><summary><strong>Ik heb betaald of bankgegevens gedeeld</strong></summary><p>Bel onmiddellijk je bank via het officiële nummer in de bankapp of op je bankpas. Leg uit wat er is gebeurd en volg de aanwijzingen. Bewaar het bericht en betaalbewijs en meld het bij de Fraudehelpdesk of politie.</p></details>
-<p class="muted">Op het werk? Meld het ook bij je IT-servicedesk. Bewaar het verdachte bericht als bewijs.</p></section>
-<section><span class="tag">Direct handelen</span><h2 style="margin-top:12px">Ben je opgelicht?</h2>
-<ol><li><strong>Stop het contact.</strong> Klik niet verder en stuur geen extra geld of codes.</li>
-<li><strong>Bel je bank bij geld of bankgegevens.</strong> Gebruik de bankapp of het nummer op je bankpas. Vraag welke maatregelen nodig zijn.</li>
-<li><strong>Beveilig je accounts.</strong> Wijzig gelekte wachtwoorden via de officiële app of website. Gebruik unieke wachtwoorden en tweestapsverificatie.</li>
-<li><strong>Bewaar bewijs.</strong> Maak screenshots van berichten, bewaar betaalbewijzen en noteer wanneer het gebeurde.</li>
-<li><strong>Meld het.</strong> Neem contact op met de Fraudehelpdesk en doe zo nodig aangifte bij de politie. Meld het op het werk ook bij IT.</li></ol>
-<p>Heb je iemand toegang tot je apparaat gegeven? Verbreek de verbinding en vraag je IT-helpdesk of een betrouwbare specialist om hulp.</p></section>
-<section><h2>Meer hulp en melden</h2><ul>
-<li><a href="https://veiliginternetten.nl/op-een-valse-link-geklikt/">Veiliginternetten · na een valse link</a></li>
-<li><a href="https://www.fraudehelpdesk.nl/fraude/ik-heb-gegevens-ingevuld-na-klikken-op-een-link/">Fraudehelpdesk · gegevens ingevuld</a></li>
-<li><a href="https://www.politie.nl/informatie/ik-ben-slachtoffer-van-phishing.html">Politie · slachtoffer van phishing</a></li>
+<details><summary>Alleen geklikt</summary><p>Sluit de pagina en vul niets in. Controleer het verzoek via de officiële app. Heb je iets gedownload, open het bestand dan niet. Vraag bij twijfel je IT-servicedesk om hulp.</p></details>
+<details><summary>Wachtwoord of herstelcode ingevuld</summary><p>Ga zelf naar de officiële dienst. Wijzig het wachtwoord en ook op andere accounts waar je hetzelfde gebruikt. Beëindig onbekende sessies en zet tweestapsverificatie aan. Neem bij een gedeelde herstelcode contact op met de dienst.</p></details>
+<details><summary>Geld overgemaakt of bankgegevens gedeeld</summary><p>Neem direct contact op met je bank via de officiële bankapp of het nummer op je bankpas. Stop het contact met de oplichter. Bewaar berichten en betaalbewijzen en meld de fraude bij de Fraudehelpdesk of politie.</p></details>
+<details><summary>Software geïnstalleerd of toegang gegeven</summary><p>Verbreek de internetverbinding en vraag hulp van je IT-servicedesk of een betrouwbare specialist. Gebruik zo nodig een ander, vertrouwd apparaat om je bank of accountaanbieder te bereiken.</p></details>
+</section>
+<section><h2>Test je kennis</h2><p id="question"></p><div class="options" id="options"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="next" class="primary" hidden>Volgende vraag</button></section>
+<section><h2>Hulp en officiële informatie</h2><ul>
+<li><a href="https://veiliginternetten.nl/op-een-valse-link-geklikt/">Veiliginternetten — na het klikken op een valse link</a></li>
+<li><a href="https://www.fraudehelpdesk.nl/fraude/ik-heb-gegevens-ingevuld-na-klikken-op-een-link/">Fraudehelpdesk — na het invullen van gegevens</a></li>
+<li><a href="https://www.politie.nl/informatie/ik-ben-slachtoffer-van-phishing.html">Politie — slachtoffer van phishing</a></li>
 </ul></section>
-<footer>Deze oefening vraagt geen persoonsgegevens en slaat je antwoorden niet op.</footer>
+<p class="small">Je hoeft je niet te schamen als je hebt geklikt. Snel handelen en hulp vragen kan schade beperken. Deze oefening slaat je quizantwoorden niet op.</p>
 </main>
 <script>
 const questions=[
@@ -57,7 +63,7 @@ const questions=[
 ];
 let i=0,score=0,answered=false;
 const q=document.getElementById('question'),opts=document.getElementById('options'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
-document.getElementById('show').onclick=()=>{document.getElementById('explain').hidden=false};
+
 function render(){answered=false;feedback.textContent='';next.hidden=true;opts.replaceChildren();q.textContent=(i+1)+' / '+questions.length+' · '+questions[i][0];
 questions[i][1].forEach((label,j)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(answered)return;answered=true;if(j===questions[i][2])score++;feedback.textContent=(j===questions[i][2]?'Goed. ':'Nog even opletten. ')+questions[i][3];next.textContent=i===questions.length-1?'Bekijk resultaat':'Volgende vraag';next.hidden=false;};opts.append(b);});}
 next.onclick=()=>{i++;if(i===questions.length){q.textContent='Resultaat · '+score+' van '+questions.length+' goed';opts.replaceChildren();feedback.textContent='Je kunt de quiz opnieuw doen.';next.textContent='Opnieuw beginnen';next.onclick=()=>{i=0;score=0;next.onclick=advance;render();};return;}render();};
